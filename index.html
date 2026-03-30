@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/sweetalert2.css">
+    <link rel="stylesheet" href="css/material.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script>window.jQuery || document.write('<script src="js/jquery-1.11.2.min.js"><\/script>')</script>
+    <script src="js/material.min.js" ></script>
+    <script src="js/sweetalert2.min.js" ></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js" ></script>
+    <script src="js/main.js" ></script>
+</head>
+<body>
+    <div class="login-wrap cover">
+        <div class="container-login">
+            <img src="assets/img/jdj.png" style="width: 100%; height: auto;">
+            <p class="text-center" style="font-size: 80px;">
+                <i class="zmdi zmdi-account-circle"></i>
+            </p>
+            <p class="text-center text-condensedLight">Registrate con tu usuario y clave únicos</p>
+
+            <?php if (!empty($error_message)): ?>
+                <div class="mdl-typography--title" style="color: red; text-align: center; margin-bottom: 20px;">
+                    <?php echo htmlspecialchars($error_message); ?>
+                </div>
+            <?php endif; ?>
+            <form action="index.php" method="POST">
+                <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                    <input class="mdl-textfield__input" type="text" name="usuario_user" required>
+                    <label class="mdl-textfield__label" for="usuario_user">Nombre de Usuario</label>
+                </div>
+                <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                    <input class="mdl-textfield__input" type="password" name="usuario_clave" required>
+                    <label class="mdl-textfield__label" for="usuario_clave">Contraseña</label>
+                </div>
+                <p class="text-center">
+                    <button class="mdl-button mdl-js-button mdl-js-ripple-effect" id="btn-login" style="color: #3F51B5;">
+                        <i class="zmdi zmdi-mail-send"></i> &nbsp; Enviar
+                    </button>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

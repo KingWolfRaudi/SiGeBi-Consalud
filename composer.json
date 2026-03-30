@@ -1,0 +1,6 @@
+{
+    "require": {
+        "ext-zip": "*",
+        "phpoffice/phpspreadsheet": "^5.2"
+    }
+}

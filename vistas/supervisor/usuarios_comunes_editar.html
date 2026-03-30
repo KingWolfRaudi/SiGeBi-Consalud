@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Editar Usuario Común</title>
+	<link rel="stylesheet" href="../css/normalize.css">
+	<link rel="stylesheet" href="../css/sweetalert2.css">
+	<link rel="stylesheet" href="../css/material.min.css">
+	<link rel="stylesheet" href="../css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" href="../css/jquery.mCustomScrollbar.css">
+	<link rel="stylesheet" href="../css/main.css">
+	<script src="../jquery/1.11.2/jquery.min.js"></script>
+	<script>window.jQuery || document.write('<script src="../js/jquery-1.11.2.min.js"><\/script>')</script>
+	<script src="../js/material.min.js" ></script>
+	<script src="../js/sweetalert2.min.js" ></script>
+	<script src="../js/jquery.mCustomScrollbar.concat.min.js" ></script>
+	<script src="../js/main.js" ></script>
+	<script src="../js/validaciones.js"></script>
+	<?php include '../database/conexion.php'; ?>
+</head>
+<body>
+	<!-- navLateral -->
+	<section class="full-width navLateral">
+		<div class="full-width navLateral-bg btn-menu"></div>
+		<div class="full-width navLateral-body">
+			<div class="full-width navLateral-body-logo text-center tittles">
+				<i class="zmdi zmdi-close btn-menu"></i> SIGEBINAC 
+			</div>
+			<figure class="full-width navLateral-body-tittle-menu">
+				<div>
+					<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+				</div>
+				<figcaption>
+					<span>
+						<?php echo htmlspecialchars($usuario_nombre) . ' ' . htmlspecialchars($usuario_apellido); ?><br>
+						<small><?php echo htmlspecialchars($rol_nombre); ?></small>
+					</span>
+				</figcaption>
+			</figure>
+			<nav class="full-width">
+				<ul class="full-width list-unstyle menu-principal">
+					<li class="full-width">
+						<a href="../php/dashboard.php?view=comunes/home" class="full-width">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-view-dashboard"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								INICIO
+							</div>
+						</a>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-case"></i>
+							</div>
+							<div class="navLateral-body-cr">								
+								SUPERVISORES							
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+							<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width">
+								<div class="navLateral-body-cl">
+									<i class="zmdi zmdi-washing-machine"></i>
+								</div>
+								<div class="navLateral-body-cr">
+									INGRESO DE BIENES
+								</div>
+							</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+								<div class="navLateral-body-cr">
+									INVENTARIO DE BIENES
+								</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/categorias" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-label"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										CATEGORIA DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/tipos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										TIPOS DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/marcas_modelos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MARCAS Y MODELOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/reporte_inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										REPORTES DE INVENTARIO
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS COMUNES
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-settings"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								TÉCNICOS
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-truck"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/lista_movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-face"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								ADMINISTRADORES
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/usuarios" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-pin"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										UBICACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/lista_asignaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										DESINCORPORACIONES
+									</div>
+								</a>
+							</li>
+
+								<li class="full-width">
+									<a href="../php/dashboard.php?view=admin/lista_desincorporaciones" class="full-width">
+										<div class="navLateral-body-cl">
+											<i class="zmdi zmdi-store"></i>
+										</div>
+										<div class="navLateral-body-cr">
+											LISTADO DESINCORPORACIONES
+										</div>
+									</a>
+								</li>
+
+							</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+	<!-- pageContent -->
+	<section class="full-width pageContent">
+		<!-- navBar -->
+		<div class="full-width navBar">
+			<div class="full-width navBar-options">
+				<i class="zmdi zmdi-swap btn-menu" id="btn-menu"></i>
+				<div class="mdl-tooltip" for="btn-menu">Ocultar / Mostrar Menu</div>
+				<nav class="navBar-options-list">
+					<ul class="list-unstyle">
+						<li class="btn-exit" id="btn-exit">
+							<i class="zmdi zmdi-power"></i>
+							<div class="mdl-tooltip" for="btn-exit">Cerrar Sesion</div>
+						</li>
+						<li class="text-condensedLight noLink" ><small><?php echo htmlspecialchars($usuario_user); ?></small></li>
+						<li class="noLink">
+							<figure>
+								<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+							</figure>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<section class="full-width header-well">
+			<div class="full-width header-well-icon">
+				<i class="zmdi zmdi-account"></i>
+			</div>
+			<div class="full-width header-well-text">
+				<p class="text-condensedLight">
+					Aquí puedes editar la información de un usuario común existente, como nombre, apellido, cédula, departamento, cargo y estado.
+				</p>
+			</div>
+		</section>
+		<div class="mdl-grid">
+			<div class="mdl-cell mdl-cell--12-col">
+			    <div class="mdl-tabs mdl-js-tabs mdl-js-ripple-effect full-width">
+
+					<div class="mdl-grid">
+						<div class="mdl-cell mdl-cell--12-col">
+							<div class="full-width panel mdl-shadow--2dp">
+								<div class="full-width panel-tittle bg-primary text-center tittles">
+									Editar Usuario Común
+								</div>
+								<div class="full-width panel-content">
+
+                                <?php
+                                $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+                                $usuario = null;
+                                if ($id > 0) {
+                                    $sql = "SELECT * FROM usuario WHERE usuario_id = $id AND rol_id = 5";
+                                    $res = mysqli_query($conexion, $sql);
+                                    if ($res && mysqli_num_rows($res) > 0) {
+                                        $usuario = mysqli_fetch_assoc($res);
+                                    }
+                                }
+
+                                if (!$usuario) {
+                                    echo "Usuario común no encontrado.";
+                                    exit;
+                                }
+                                ?>
+
+                                <form action="../php/controllers/update_usuario_comun.php" method="POST">
+                                    <input type="hidden" name="usuario_id" value="<?php echo $usuario['usuario_id']; ?>">
+
+                                    <div class="mdl-grid">
+										<div class="mdl-cell mdl-cell--12-col">
+									        <legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; DATOS DEL USUARIO</legend><br>
+									    </div>
+
+										<div class="mdl-cell mdl-cell--6-col">
+											<div style="padding-bottom: 20px;">
+												<label class="mdl-typography--caption" for="usuario_ci_nac">Nacionalidad</label>
+												<select class="mdl-selectfield__select full-width" id="usuario_ci_nac" name="usuario_ci_nac" required>
+													<option value="" disabled selected>Seleccione Nacionalidad</option>
+													<option value="V" <?php echo ($usuario['usuario_ci_nac'] == 'V') ? 'selected' : ''; ?>>Venezolano</option>
+													<option value="E" <?php echo ($usuario['usuario_ci_nac'] == 'E') ? 'selected' : ''; ?>>Extranjero</option>
+												</select>
+											</div>
+										</div>
+												<div class="mdl-cell mdl-cell--6-col">
+													<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+														<input class="mdl-textfield__input" type="text" name="usuario_ci" id="usuario_ci" value="<?php echo htmlspecialchars($usuario['usuario_ci']); ?>" required>
+														<label class="mdl-textfield__label" for="usuario_ci">Cedula</label>
+													</div>
+													<span id="ci-error" style="color:red;display:none;">Solo números (sin puntos ni guiones).</span>
+													<span id="ci-validation-message" style="display:none;"></span>
+												</div>
+										<script>
+											function validarCIEnTiempoReal() {
+											    const ciInput = document.getElementById('usuario_ci');
+											    const nacSelect = document.getElementById('usuario_ci_nac');
+											    let original = ciInput.value;
+											    let cleaned = original.replace(/[^0-9]/g, '');
+											    if (original !== cleaned) {
+											        document.getElementById('ci-error').style.display = 'inline';
+											    } else {
+											        document.getElementById('ci-error').style.display = 'none';
+											    }
+											    ciInput.value = cleaned;
+
+											    // Validación en tiempo real usando la función existente
+											    const nacionalidad = nacSelect.value;
+											    if (cleaned.length >= 7 && nacionalidad) {
+											        const validacion = validarCedula(cleaned, nacionalidad);
+											        const messageSpan = document.getElementById('ci-validation-message');
+											        if (validacion.valido) {
+											            messageSpan.style.color = 'green';
+											            messageSpan.textContent = validacion.mensaje;
+											        } else {
+											            messageSpan.style.color = 'red';
+											            messageSpan.textContent = validacion.mensaje;
+											        }
+											        messageSpan.style.display = 'block';
+											    } else {
+											        document.getElementById('ci-validation-message').style.display = 'none';
+											    }
+											}
+
+											document.getElementById('usuario_ci').addEventListener('input', validarCIEnTiempoReal);
+											document.getElementById('usuario_ci_nac').addEventListener('change', validarCIEnTiempoReal);
+										</script>
+
+										<div class="mdl-cell mdl-cell--6-col">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+											<input class="mdl-textfield__input" type="text" pattern="^[A-Za-záéíóúÁÉÍÓÚñÑ() ]+$" name="usuario_cargo" value="<?php echo htmlspecialchars($usuario['usuario_cargo']); ?>" required>
+												<label class="mdl-textfield__label" for="usuario_cargo">Cargo</label>
+												<span class="mdl-textfield__error">Cargo invalido</span>
+											</div>
+										</div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" pattern="^[A-Za-zÑñ ]+$" name="usuario_nombre" id="usuario_nombre" value="<?php echo htmlspecialchars($usuario['usuario_nombre']); ?>" required>
+												<label class="mdl-textfield__label" for="usuario_nombre">Nombre</label>
+												<span class="mdl-textfield__error">Nombre Invalido</span>
+											</div>
+									    </div>
+
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" pattern="^[A-Za-zÑñ ]+$" name="usuario_apellido" id="usuario_apellido" value="<?php echo htmlspecialchars($usuario['usuario_apellido']); ?>" required>
+												<label class="mdl-textfield__label" for="usuario_apellido">Apellido</label>
+												<span class="mdl-textfield__error">Apellido invalido</span>
+											</div>
+									    </div>
+
+<script>
+document.getElementById('usuario_nombre').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^A-Za-zÑñ]+/g, '');
+});
+document.getElementById('usuario_apellido').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^A-Za-zÑñ]+/g, '');
+});
+document.querySelector('input[name="usuario_cargo"]').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^A-Za-záéíóúÁÉÍÓÚñÑ() ]+/g, '');
+});
+</script>
+
+
+										<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div style="padding-bottom: 20px;">
+												<label class="mdl-typography--caption" for="Ubicacion_user">Departamento</label>
+												<select class="mdl-selectfield__select full-width" id="Ubicacion_user" name="ubicacion_id" required>
+													<option value="" disabled>Seleccione un Departamento</option>
+													<?php
+													$ubicacion_seleccionada = $usuario['departamento_id'];
+													include '../database/models/departamentos.php';
+													?>
+												</select>
+    									    </div>
+										</div>
+
+										<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div style="padding-bottom: 20px;">
+												<label class="mdl-typography--caption" for="status_user">Estado</label>
+												<select class="mdl-selectfield__select full-width" id="status_user" name="status_id" required>
+													<option value="" disabled>Seleccione un Estado</option>
+													<?php
+													$status_seleccionado = $usuario['status_id'];
+													include '../database/models/status_options.php';
+													?>
+												</select>
+    									    </div>
+										</div>
+									</div>
+
+										<p class="text-center">
+											<button class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored bg-primary" id="btn-updateUser">
+												<i class="zmdi zmdi-plus"></i>
+											</button>
+											<div class="mdl-tooltip" for="btn-updateUser">Actualizar Usuario Común</div>
+										</p>
+									</form>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

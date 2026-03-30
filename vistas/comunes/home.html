@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Inicio</title>
+	<link rel="stylesheet" href="../css/normalize.css">
+	<link rel="stylesheet" href="../css/sweetalert2.css">
+	<link rel="stylesheet" href="../css/material.min.css">
+	<link rel="stylesheet" href="../css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" href="../css/jquery.mCustomScrollbar.css">
+	<link rel="stylesheet" href="../css/main.css">
+	<script src="../jquery/1.11.2/jquery.min.js"></script>
+	<script>window.jQuery || document.write('<script src="../js/jquery-1.11.2.min.js"><\/script>')</script>
+	<script src="../js/material.min.js" ></script>
+	<script src="../js/sweetalert2.min.js" ></script>
+	<script src="../js/jquery.mCustomScrollbar.concat.min.js" ></script>
+	<script src="../js/main.js" ></script>
+</head>
+<body>
+	<!-- navLateral -->
+	<section class="full-width navLateral">
+		<div class="full-width navLateral-bg btn-menu"></div>
+		<div class="full-width navLateral-body">
+			<div class="full-width navLateral-body-logo text-center tittles">
+				<i class="zmdi zmdi-close btn-menu"></i> SIGEBINAC 
+			</div>
+			<figure class="full-width navLateral-body-tittle-menu">
+				<div>
+					<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+				</div>
+				<figcaption>
+					<span>
+						<?php echo htmlspecialchars($usuario_nombre) . ' ' . htmlspecialchars($usuario_apellido); ?><br>
+						<small><?php echo htmlspecialchars($rol_nombre); ?></small>
+					</span>
+				</figcaption>
+			</figure>
+			<nav class="full-width">
+				<ul class="full-width list-unstyle menu-principal">
+					<li class="full-width">
+						<a href="../php/dashboard.php?view=comunes/home" class="full-width">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-view-dashboard"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								INICIO
+							</div>
+						</a>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-case"></i>
+							</div>
+							<div class="navLateral-body-cr">								
+								SUPERVISORES							
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+							<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width">
+								<div class="navLateral-body-cl">
+									<i class="zmdi zmdi-washing-machine"></i>
+								</div>
+								<div class="navLateral-body-cr">
+									INGRESO DE BIENES
+								</div>
+							</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+								<div class="navLateral-body-cr">
+									INVENTARIO DE BIENES
+								</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/categorias" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-label"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										CATEGORIA DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/tipos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										TIPOS DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/marcas_modelos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MARCAS Y MODELOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/reporte_inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										REPORTES DE INVENTARIO
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS COMUNES
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-settings"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								TÉCNICOS
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-truck"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/lista_movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-face"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								ADMINISTRADORES
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/usuarios" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-pin"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										UBICACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/lista_asignaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										DESINCORPORACIONES
+									</div>
+								</a>
+							</li>
+
+								<li class="full-width">
+									<a href="../php/dashboard.php?view=admin/lista_desincorporaciones" class="full-width">
+										<div class="navLateral-body-cl">
+											<i class="zmdi zmdi-store"></i>
+										</div>
+										<div class="navLateral-body-cr">
+											LISTADO DESINCORPORACIONES
+										</div>
+									</a>
+								</li>
+
+							</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+	<!-- pageContent -->
+	<section class="full-width pageContent">
+		<!-- navBar -->
+		<div class="full-width navBar">
+			<div class="full-width navBar-options">
+				<i class="zmdi zmdi-swap btn-menu" id="btn-menu"></i>	
+				<div class="mdl-tooltip" for="btn-menu">Ocultar / Mostrar Menu</div>
+				<nav class="navBar-options-list">
+					<ul class="list-unstyle">
+						<li class="btn-exit" id="btn-exit">
+							<i class="zmdi zmdi-power"></i>
+							<div class="mdl-tooltip" for="btn-exit">Cerrar Sesion</div>
+						</li>
+						<li class="text-condensedLight noLink" ><small><?php echo htmlspecialchars($usuario_user); ?></small></li>
+						<li class="noLink">
+							<figure>
+								<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+							</figure>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<section class="full-width text-center" style="padding: 40px 0;">
+			<h3 class="text-center tittles">INDICE</h3>
+
+<?php
+include '../database/conexion.php';
+
+$admin_count = 0;
+$users_count = 0;
+$desinc_count = 0;
+$BienNac_count = 0;
+$asignaciones_count = 0;
+$movimientos_count = 0;
+$categorias_count = 0;
+$tipos_count = 0;
+$ubicaciones_count = 0;
+$supervisores_count = 0;
+$tecnicos_count = 0;
+$inventario_count = 0;
+
+if ($conexion) {
+    // Administradores (rol_id=1)
+    $result_admin = $conexion->query("SELECT COUNT(*) AS count FROM usuario WHERE rol_id=1 AND status_id = 1");
+    if ($result_admin) {
+        $admin_count = $result_admin->fetch_assoc()['count'];
+        $result_admin->free();
+    }
+
+    // Funcionarios Comunes (rol_id=5)
+    $result_users = $conexion->query("SELECT COUNT(*) AS count FROM usuario WHERE rol_id=5 AND status_id = 1");
+    if ($result_users) {
+        $users_count = $result_users->fetch_assoc()['count'];
+        $result_users->free();
+    }
+
+    // Desincorporaciones
+    $result_desinc = $conexion->query("SELECT COUNT(*) AS count FROM desincorporaciones WHERE oculto_id != 2");
+    if ($result_desinc) {
+        $desinc_count = $result_desinc->fetch_assoc()['count'];
+        $result_desinc->free();
+    }
+
+    // Bienes Nacionales
+    $result_BienNac = $conexion->query("SELECT COUNT(*) AS count FROM bien WHERE estado_id != 4");
+    if ($result_BienNac) {
+        $BienNac_count = $result_BienNac->fetch_assoc()['count'];
+        $result_BienNac->free();
+    }
+
+    // Asignaciones
+    $result_asignaciones = $conexion->query("SELECT COUNT(*) AS count FROM asignacion WHERE oculto_id != 2");
+    if ($result_asignaciones) {
+        $asignaciones_count = $result_asignaciones->fetch_assoc()['count'];
+        $result_asignaciones->free();
+    }
+
+    // Movimientos
+    $result_movimientos = $conexion->query("SELECT COUNT(*) AS count FROM movimiento");
+    if ($result_movimientos) {
+        $movimientos_count = $result_movimientos->fetch_assoc()['count'];
+        $result_movimientos->free();
+    }
+
+    // Ubicaciones
+    $result_ubicaciones = $conexion->query("SELECT COUNT(*) AS count FROM ubicacion");
+    if ($result_ubicaciones) {
+        $ubicaciones_count = $result_ubicaciones->fetch_assoc()['count'];
+        $result_ubicaciones->free();
+    }
+
+    // Supervisores (rol_id=2)
+    $result_supervisores = $conexion->query("SELECT COUNT(*) AS count FROM usuario WHERE rol_id=2 AND status_id = 1");
+    if ($result_supervisores) {
+        $supervisores_count = $result_supervisores->fetch_assoc()['count'];
+        $result_supervisores->free();
+    }
+
+    // Técnicos (rol_id=3)
+    $result_tecnicos = $conexion->query("SELECT COUNT(*) AS count FROM usuario WHERE rol_id=3 AND status_id = 1");
+    if ($result_tecnicos) {
+        $tecnicos_count = $result_tecnicos->fetch_assoc()['count'];
+        $result_tecnicos->free();
+    }
+
+    // Inventario (bienes no asignados)
+    $result_inventario = $conexion->query("SELECT COUNT(*) AS count FROM bien WHERE estado_id != 4 AND estado_id = 1");
+    if ($result_inventario) {
+        $inventario_count = $result_inventario->fetch_assoc()['count'];
+        $result_inventario->free();
+    }
+}
+?>
+
+			<!-- Tiles -->
+			<!-- Bienes -->
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $BienNac_count; ?><br>
+						<small>Bienes Nacionales</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-washing-machine tile-icon"></i>
+				</a>
+			</article>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=supervisor/inventario%2Finventario&serie=&disponibles=on" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $inventario_count; ?><br>
+						<small>Bienes Disponibles</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-store tile-icon"></i>
+				</a>
+			</article>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $asignaciones_count; ?><br>
+						<small>Asignaciones</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-widgets tile-icon"></i>
+				</a>
+			</article>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $movimientos_count; ?><br>
+						<small>Movimientos</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-truck tile-icon"></i>
+				</a>
+			</article>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $desinc_count; ?><br>
+						<small>Desincorporaciones</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-label tile-icon"></i>
+				</a>
+			</article>
+
+			<!-- Ubicaciones -->
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $ubicaciones_count; ?><br>
+						<small>Ubicaciones</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-pin tile-icon"></i>
+				</a>
+			</article>
+			<br>
+		</section>
+		<section class="full-width text-center" style="padding: 40px 0;">
+			<h3 class="text-center tittles">USUARIOS</h3>
+
+			<!-- Usuarios -->
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=admin/usuarios" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $admin_count; ?><br>
+						<small>Administradores</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-account tile-icon"></i>
+				</a>
+			</article>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=admin/usuarios" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $supervisores_count; ?><br>
+						<small>Supervisores</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-case tile-icon"></i>
+				</a>
+			</article>
+			<br>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=admin/usuarios" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $tecnicos_count; ?><br>
+						<small>Técnicos</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-settings tile-icon"></i>
+				</a>
+			</article>
+			<article class="full-width tile">
+				<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width" style="display:block; color: inherit; text-decoration: none;">
+				<div class="tile-text">
+					<span class="text-condensedLight">
+						<?php echo $users_count; ?><br>
+						<small>Funcionarios Comunes</small>
+					</span>
+				</div>
+				<i class="zmdi zmdi-accounts tile-icon"></i>
+				</a>
+			</article>
+		</section>
+	</section>
+</body>
+</html>

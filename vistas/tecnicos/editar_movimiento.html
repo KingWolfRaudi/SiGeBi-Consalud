@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Editar Movimiento</title>
+	<link rel="stylesheet" href="../css/normalize.css">
+	<link rel="stylesheet" href="../css/sweetalert2.css">
+	<link rel="stylesheet" href="../css/material.min.css">
+	<link rel="stylesheet" href="../css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" href="../css/jquery.mCustomScrollbar.css">
+	<link rel="stylesheet" href="../css/main.css">
+	<script src="../jquery/1.11.2/jquery.min.js"></script>
+	<script>window.jQuery || document.write('<script src="../js/jquery-1.11.2.min.js"><\/script>')</script>
+	<script src="../js/material.min.js" ></script>
+	<script src="../js/sweetalert2.min.js" ></script>
+	<script src="../js/jquery.mCustomScrollbar.concat.min.js" ></script>
+	<script src="../js/main.js" ></script>
+	<?php include '../database/conexion.php'; ?>
+	<?php include '../php/functions.php'; ?>
+	<?php mostrarAlerta(); ?>
+</head>
+<body>
+	<!-- navLateral -->
+	<section class="full-width navLateral">
+		<div class="full-width navLateral-bg btn-menu"></div>
+		<div class="full-width navLateral-body">
+			<div class="full-width navLateral-body-logo text-center tittles">
+				<i class="zmdi zmdi-close btn-menu"></i> SIGEBINAC 
+			</div>
+			<figure class="full-width navLateral-body-tittle-menu">
+				<div>
+					<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+				</div>
+				<figcaption>
+					<span>
+						<?php echo htmlspecialchars($usuario_nombre) . ' ' . htmlspecialchars($usuario_apellido); ?><br>
+						<small><?php echo htmlspecialchars($rol_nombre); ?></small>
+					</span>
+				</figcaption>
+			</figure>
+			<nav class="full-width">
+				<ul class="full-width list-unstyle menu-principal">
+					<li class="full-width">
+						<a href="../php/dashboard.php?view=comunes/home" class="full-width">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-view-dashboard"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								INICIO
+							</div>
+						</a>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-case"></i>
+							</div>
+							<div class="navLateral-body-cr">								
+								SUPERVISORES							
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+							<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width">
+								<div class="navLateral-body-cl">
+									<i class="zmdi zmdi-washing-machine"></i>
+								</div>
+								<div class="navLateral-body-cr">
+									INGRESO DE BIENES
+								</div>
+							</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+								<div class="navLateral-body-cr">
+									INVENTARIO DE BIENES
+								</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/categorias" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-label"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										CATEGORIA DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/tipos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										TIPOS DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/marcas_modelos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MARCAS Y MODELOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/reporte_inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										REPORTES DE INVENTARIO
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS COMUNES
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-settings"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								TÉCNICOS
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-truck"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/lista_movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-face"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								ADMINISTRADORES
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/usuarios" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-pin"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										UBICACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/lista_asignaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										DESINCORPORACIONES
+									</div>
+								</a>
+							</li>
+
+								<li class="full-width">
+									<a href="../php/dashboard.php?view=admin/lista_desincorporaciones" class="full-width">
+										<div class="navLateral-body-cl">
+											<i class="zmdi zmdi-store"></i>
+										</div>
+										<div class="navLateral-body-cr">
+											LISTADO DESINCORPORACIONES
+										</div>
+									</a>
+								</li>
+
+							</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+	<!-- pageContent -->
+	<section class="full-width pageContent">
+		<!-- navBar -->
+		<div class="full-width navBar">
+			<div class="full-width navBar-options">
+				<i class="zmdi zmdi-swap btn-menu" id="btn-menu"></i>
+				<div class="mdl-tooltip" for="btn-menu">Ocultar / Mostrar Menu</div>
+				<nav class="navBar-options-list">
+					<ul class="list-unstyle">
+						<li class="btn-exit" id="btn-exit">
+							<i class="zmdi zmdi-power"></i>
+							<div class="mdl-tooltip" for="btn-exit">Cerrar Sesion</div>
+						</li>
+						<li class="text-condensedLight noLink" ><small><?php echo htmlspecialchars($usuario_user); ?></small></li>
+						<li class="noLink">
+							<figure>
+								<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+							</figure>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<section class="full-width header-well">
+			<div class="full-width header-well-icon">
+				<i class="zmdi zmdi-edit"></i>
+			</div>
+			<div class="full-width header-well-text">
+				<p class="text-condensedLight">
+					Edición de movimiento. Modifica el usuario asignado y la descripción del movimiento seleccionado.
+				</p>
+			</div>
+		</section>
+		<div class="mdl-grid">
+			<div class="mdl-cell mdl-cell--12-col">
+			    <div class="mdl-tabs mdl-js-tabs mdl-js-ripple-effect full-width">
+					<div class="mdl-grid">
+						<div class="mdl-cell mdl-cell--12-col">
+							<div class="full-width panel mdl-shadow--2dp">
+								<div class="full-width panel-tittle bg-primary text-center tittles">
+									Editar Movimiento
+								</div>
+								<div class="full-width panel-content">
+                                
+                                <?php
+                                $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+                                $movimiento = null;
+                                if ($id > 0) {
+                                    $sql = "SELECT * FROM movimiento WHERE movimiento_id = $id";
+                                    $res = mysqli_query($conexion, $sql);
+                                    if ($res && mysqli_num_rows($res) > 0) {
+                                        $movimiento = mysqli_fetch_assoc($res);
+                                    }
+                                }
+                                if (!$movimiento) {
+                                    echo "Movimiento no encontrado.";
+                                    exit;
+                                }
+                                ?>
+
+                                <form method="POST" action="../php/controllers/update_movimiento.php" id="editForm">
+                                    <input type="hidden" name="movimiento_id" value="<?php echo $movimiento['movimiento_id']; ?>">
+                                    <input type="hidden" name="return_url" value="tecnicos/lista_movimientos">
+
+                                    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                                        <select class="mdl-textfield__input" id="encargado_ci" name="encargado_ci" required>
+                                            <?php
+                                            $encargado_seleccionado = $movimiento['encargado_ci'];
+                                            $query = "SELECT usuario_ci, usuario_nombre, usuario_apellido FROM usuario WHERE rol_id IN (2, 3) AND status_id = 1 ORDER BY usuario_nombre";
+                                            $result = mysqli_query($conexion, $query);
+                                            if ($result && mysqli_num_rows($result) > 0) {
+                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                    $selected = ($row['usuario_ci'] == $encargado_seleccionado) ? 'selected' : '';
+                                                    echo '<option value="' . $row['usuario_ci'] . '" ' . $selected . '>' . htmlspecialchars($row['usuario_nombre'] . ' ' . $row['usuario_apellido']) . '</option>';
+                                                }
+                                            } else {
+                                                echo '<option value="" disabled>No hay técnicos disponibles</option>';
+                                            }
+                                            ?>
+                                        </select>
+                                        <label class="mdl-textfield__label" for="encargado_ci">Técnico Encargado</label>
+                                    </div>
+
+                                    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                                        <select class="mdl-textfield__input" id="supervisor_ci" name="supervisor_ci" required>
+                                            <?php
+                                            $supervisor_seleccionado = $movimiento['supervisor_ci'];
+                                            $query = "SELECT usuario_ci, usuario_nombre, usuario_apellido FROM usuario WHERE rol_id IN (1, 4) AND status_id = 1 ORDER BY usuario_nombre";
+                                            $result = mysqli_query($conexion, $query);
+                                            if ($result && mysqli_num_rows($result) > 0) {
+                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                    $selected = ($row['usuario_ci'] == $supervisor_seleccionado) ? 'selected' : '';
+                                                    echo '<option value="' . $row['usuario_ci'] . '" ' . $selected . '>' . htmlspecialchars($row['usuario_nombre'] . ' ' . $row['usuario_apellido']) . '</option>';
+                                                }
+                                            } else {
+                                                echo '<option value="" disabled>No hay supervisores disponibles</option>';
+                                            }
+                                            ?>
+                                        </select>
+                                        <label class="mdl-textfield__label" for="supervisor_ci">Supervisor</label>
+                                    </div>
+
+                                    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                                        <select class="mdl-textfield__input" id="usuario_ci" name="usuario_ci">
+                                            <option value="">N/A</option>
+                                            <?php
+                                            $usuario_seleccionado = $movimiento['usuario_ci'];
+                                            $query = "SELECT usuario_ci, usuario_nombre, usuario_apellido FROM usuario WHERE status_id = 1 ORDER BY usuario_nombre";
+                                            $result = mysqli_query($conexion, $query);
+                                            if ($result && mysqli_num_rows($result) > 0) {
+                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                    $selected = ($row['usuario_ci'] == $usuario_seleccionado) ? 'selected' : '';
+                                                    echo '<option value="' . $row['usuario_ci'] . '" ' . $selected . '>' . htmlspecialchars($row['usuario_nombre'] . ' ' . $row['usuario_apellido']) . '</option>';
+                                                }
+                                            } else {
+                                                echo '<option value="" disabled>No hay usuarios disponibles</option>';
+                                            }
+                                            ?>
+                                        </select>
+                                        <label class="mdl-textfield__label" for="usuario_ci">Usuario Asignado</label>
+                                    </div>
+
+                                    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                                        <select class="mdl-textfield__input" id="ubicacion_id" name="ubicacion_id" required>
+                                            <?php
+                                            $ubicacion_seleccionada = $movimiento['ubicacion_id'];
+                                            $query = "SELECT ubicacion_id, ubicacion_nombre FROM ubicacion ORDER BY ubicacion_nombre";
+                                            $result = mysqli_query($conexion, $query);
+                                            if ($result && mysqli_num_rows($result) > 0) {
+                                                while ($row = mysqli_fetch_assoc($result)) {
+                                                    $selected = ($row['ubicacion_id'] == $ubicacion_seleccionada) ? 'selected' : '';
+                                                    echo '<option value="' . $row['ubicacion_id'] . '" ' . $selected . '>' . htmlspecialchars($row['ubicacion_nombre']) . '</option>';
+                                                }
+                                            } else {
+                                                echo '<option value="" disabled>No hay ubicaciones disponibles</option>';
+                                            }
+                                            ?>
+                                        </select>
+                                        <label class="mdl-textfield__label" for="ubicacion_id">Nueva Ubicación</label>
+                                    </div>
+
+                                    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+                                        <textarea class="mdl-textfield__input" type="text" rows="3" id="movimiento_descripcion" name="movimiento_descripcion" required><?php echo htmlspecialchars($movimiento['movimiento_descripcion']); ?></textarea>
+                                        <label class="mdl-textfield__label" for="movimiento_descripcion">Descripción</label>
+                                    </div>
+
+                                    <button type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">Guardar cambios</button>
+                                </form>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

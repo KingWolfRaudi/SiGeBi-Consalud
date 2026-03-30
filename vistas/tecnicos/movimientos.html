@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Movimientos de Bienes Nacionales</title>
+	<link rel="stylesheet" href="../css/normalize.css">
+	<link rel="stylesheet" href="../css/sweetalert2.css">
+	<link rel="stylesheet" href="../css/material.min.css">
+	<link rel="stylesheet" href="../css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" href="../css/jquery.mCustomScrollbar.css">
+	<link rel="stylesheet" href="../css/main.css">
+	<script src="../jquery/1.11.2/jquery.min.js"></script>
+	<script>window.jQuery || document.write('<script src="../js/jquery-1.11.2.min.js"><\/script>')</script>
+	<script src="../js/material.min.js" ></script>
+	<script src="../js/sweetalert2.min.js" ></script>
+	<script src="../js/jquery.mCustomScrollbar.concat.min.js" ></script>
+	<script src="../js/main.js" ></script>
+	<style>
+		#bien-modal {
+		  position: fixed;
+		  top: 50%;
+		  left: 50%;
+		  transform: translate(-50%, -50%);
+		  margin: 0;
+		  width: 80%;
+		  max-width: 800px;
+		}
+	</style>
+    <?php include '../database/conexion.php'; ?>
+	<?php require_once '../php/functions.php';?>
+    <?php include '../database/models/consulta_ubicaciones.php'; ?>
+    <?php
+    $bienesOptions = [];
+    $sql = "SELECT b.bien_serie, b.bien_serial, b.bien_nombre, t.tipo_nombre, m.marca_nombre, mo.modelo_nombre, b.bien_descripcion FROM bien b LEFT JOIN tipo t ON b.tipo_id = t.tipo_id LEFT JOIN marca m ON b.marca_id = m.marca_id LEFT JOIN modelo mo ON b.modelo_id = mo.modelo_id WHERE b.estado_id IN (1, 2) ORDER BY b.bien_serie ASC";
+    $result = $conexion->query($sql);
+    while ($row = $result->fetch_assoc()) {
+        $details = htmlspecialchars($row["bien_serie"]) . ' - ' . htmlspecialchars($row["bien_serial"]) . ' - ' . htmlspecialchars($row["tipo_nombre"]) . ' - ' . htmlspecialchars($row["bien_nombre"]) . ' - ' . htmlspecialchars($row["marca_nombre"]) . ' - ' . htmlspecialchars($row["modelo_nombre"]) . ' - ' . htmlspecialchars(substr($row["bien_descripcion"], 0, 50)) ;
+        $bienesOptions[] = ['value' => htmlspecialchars($row["bien_serie"]), 'text' => $details];
+    }
+    ?>
+    <script>
+    var bienesOptions = <?php echo json_encode($bienesOptions); ?>;
+    var currentInput = null;
+    var currentDetailsSpan = null;
+    var currentLabel = null;
+    </script>
+    <script>
+    window.addEventListener('load', function() {
+        document.querySelector('.buscar-btn').addEventListener('click', function() {
+            currentInput = document.getElementById('bien_id');
+            currentDetailsSpan = document.getElementById('details-bien');
+            currentLabel = document.querySelector('label[for="bien_id"]');
+            var partialSerie = prompt('Introduce un número de bien parcial:');
+            if (partialSerie === null || partialSerie.trim() === '') {
+                return;
+            }
+            var filteredOptions = bienesOptions.filter(function(option) {
+                return option.value.startsWith(partialSerie.trim());
+            });
+            if (filteredOptions.length === 0) {
+                alert('No se encontraron bienes con ese número.');
+                return;
+            }
+            var modalContent = '<ul class="mdl-list ">';
+            filteredOptions.forEach(function(option) {
+                modalContent += '<li class="mdl-list__item"><span class="mdl-list__item-primary-content"><span>' + option.text + '</span></span><span class="mdl-list__item-secondary-action"><button class="mdl-button mdl-js-button mdl-button--icon seleccionar-btn" data-value="' + option.value + '" data-text="' + option.text + '"><i class="zmdi zmdi-check"></i></button></span></li>';
+            });
+            modalContent += '</ul>';
+
+            document.getElementById('modal-content').innerHTML = modalContent;
+            var dialog = document.getElementById('bien-modal');
+            dialog.showModal();
+            componentHandler.upgradeDom();
+            document.querySelectorAll('.seleccionar-btn').forEach(function(selBtn) {
+                selBtn.addEventListener('click', function() {
+                    var selectedValue = this.getAttribute('data-value');
+                    var selectedText = this.getAttribute('data-text');
+                    currentInput.value = selectedValue;
+                    currentDetailsSpan.textContent = selectedText;
+                    dialog.close();
+                });
+            });
+        });
+        document.querySelector('.limpiar-btn').addEventListener('click', function() {
+            document.getElementById('bien_id').value = '';
+            document.getElementById('details-bien').textContent = '';
+        });
+    });
+    </script>
+</head>
+<body>
+	<!-- navLateral -->
+	<section class="full-width navLateral">
+		<div class="full-width navLateral-bg btn-menu"></div>
+		<div class="full-width navLateral-body">
+			<div class="full-width navLateral-body-logo text-center tittles">
+				<i class="zmdi zmdi-close btn-menu"></i> SIGEBINAC 
+			</div>
+			<figure class="full-width navLateral-body-tittle-menu">
+				<div>
+					<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+				</div>
+				<figcaption>
+					<span>
+						<?php echo htmlspecialchars($usuario_nombre) . ' ' . htmlspecialchars($usuario_apellido); ?><br>
+						<small><?php echo htmlspecialchars($rol_nombre); ?></small>
+					</span>
+				</figcaption>
+			</figure>
+			<nav class="full-width">
+				<ul class="full-width list-unstyle menu-principal">
+					<li class="full-width">
+						<a href="../php/dashboard.php?view=comunes/home" class="full-width">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-view-dashboard"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								INICIO
+							</div>
+						</a>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-case"></i>
+							</div>
+							<div class="navLateral-body-cr">								
+								SUPERVISORES							
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+							<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width">
+								<div class="navLateral-body-cl">
+									<i class="zmdi zmdi-washing-machine"></i>
+								</div>
+								<div class="navLateral-body-cr">
+									INGRESO DE BIENES
+								</div>
+							</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+								<div class="navLateral-body-cr">
+									INVENTARIO DE BIENES
+								</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/categorias" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-label"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										CATEGORIA DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/tipos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										TIPOS DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/marcas_modelos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MARCAS Y MODELOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/reporte_inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										REPORTES DE INVENTARIO
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS COMUNES
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-settings"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								TÉCNICOS
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-truck"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/lista_movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-face"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								ADMINISTRADORES
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/usuarios" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-pin"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										UBICACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/lista_asignaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										DESINCORPORACIONES
+									</div>
+								</a>
+							</li>
+
+								<li class="full-width">
+									<a href="../php/dashboard.php?view=admin/lista_desincorporaciones" class="full-width">
+										<div class="navLateral-body-cl">
+											<i class="zmdi zmdi-store"></i>
+										</div>
+										<div class="navLateral-body-cr">
+											LISTADO DESINCORPORACIONES
+										</div>
+									</a>
+								</li>
+
+							</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+	<!-- pageContent -->
+	<section class="full-width pageContent">
+		<!-- navBar -->
+		<div class="full-width navBar">
+			<div class="full-width navBar-options">
+				<i class="zmdi zmdi-swap btn-menu" id="btn-menu"></i>	
+				<div class="mdl-tooltip" for="btn-menu">Ocultar / Mostrar Menu</div>
+				<nav class="navBar-options-list">
+					<ul class="list-unstyle">
+						<li class="btn-exit" id="btn-exit">
+							<i class="zmdi zmdi-power"></i>
+							<div class="mdl-tooltip" for="btn-exit">Cerrar Sesion</div>
+						</li>
+						<li class="text-condensedLight noLink" ><small><?php echo htmlspecialchars($usuario_user); ?></small></li>
+						<li class="noLink">
+							<figure>
+								<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+							</figure>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<section class="full-width header-well">
+			<div class="full-width header-well-icon">
+				<i class="zmdi zmdi-truck"></i>
+			</div>
+			<div class="full-width header-well-text">
+				<p class="text-condensedLight">
+					Administración de movimientos de bienes nacionales. Registra nuevos movimientos, visualiza técnicos con movimientos y movimientos supervisados por administradores.
+				</p>
+			</div>
+		</section>
+		<div class="mdl-tabs mdl-js-tabs mdl-js-ripple-effect">
+			<div class="mdl-tabs__tab-bar">
+				<a href="#tabNewMovement" class="mdl-tabs__tab is-active">NUEVO MOVIMIENTO</a>
+				<a href="#tabTechnicians" class="mdl-tabs__tab">TÉCNICOS CON MOVIMIENTOS</a>
+				<a href="#tabSupervised" class="mdl-tabs__tab">MOVIMIENTOS SUPERVISADOS</a>
+			</div>
+			<div class="mdl-tabs__panel is-active" id="tabNewMovement">
+				<div class="mdl-grid">
+					<div class="mdl-cell mdl-cell--12-col">
+						<div class="full-width panel mdl-shadow--2dp">
+							<div class="full-width panel-tittle bg-primary text-center tittles">
+								Nuevo Movimiento de Bien Nacional
+							</div>
+							<div class="full-width panel-content">
+								<form id="form-new-movimiento" enctype="multipart/form-data">
+									<input type="hidden" name="action" value="insertar_movimiento">
+									<div class="mdl-grid">
+										<div class="mdl-cell mdl-cell--12-col">
+									        <legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; DATOS DEL MOVIMIENTO</legend><br>
+									    </div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" name="bien_id" id="bien_id" required readonly>
+												<label class="mdl-textfield__label" for="bien_id">Seleccionar Bien</label>
+												<span id="details-bien" style="display: block; margin-top: 5px; font-size: 16px;"></span>
+											</div>
+											<button type="button" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored buscar-btn">Buscar Bien</button>
+											<button type="button" class="mdl-button mdl-js-button mdl-button--raised mdl-button--accent limpiar-btn">Limpiar</button>
+									    </div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield">
+												<input class="mdl-textfield__input" list="tecnico-list" name="encargado_ci" id="encargado_ci" required>
+												<datalist id="tecnico-list">
+													<?php include '../database/models/tecnico_options.php'; ?>
+												</datalist>
+												<label class="mdl-textfield__label" for="encargado_ci">Técnico Encargado</label>
+											</div>
+									    </div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield">
+												<input class="mdl-textfield__input" list="supervisor-list" name="supervisor_ci" id="supervisor_ci" required>
+												<datalist id="supervisor-list">
+													<?php include '../database/models/admin_options.php'; ?>
+												</datalist>
+												<label class="mdl-textfield__label" for="supervisor_ci">Supervisor (Admin)</label>
+											</div>
+									    </div>
+										<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield">
+												<input class="mdl-textfield__input" list="usuario-list" name="usuario_ci" id="usuario_ci">
+												<datalist id="usuario-list">
+													<?php include '../database/models/usuario_options.php'; ?>
+												</datalist>
+												<label class="mdl-textfield__label" for="usuario_ci">Usuario Asignado (Opcional)</label>
+											</div>
+										</div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield">
+												<select class="mdl-textfield__input" name="ubicacion_id" id="ubicacion_id" required>
+													<option value="" disabled selected>Seleccionar Ubicación</option>
+													<?php foreach($ubicaciones as $ubicacion): ?>
+														<option value="<?php echo $ubicacion['ubicacion_id']; ?>">
+															<?php echo htmlspecialchars($ubicacion['ubicacion_nombre'] . ' - Piso ' . $ubicacion['ubicacion_piso']); ?>
+														</option>
+													<?php endforeach; ?>
+												</select>
+												<label class="mdl-textfield__label" for="ubicacion_id">Ubicación Destino</label>
+											</div>
+										</div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield">
+												<input class="mdl-textfield__input" type="datetime-local" name="movimiento_fecha" id="movimiento_fecha">
+												<label class="mdl-textfield__label" for="movimiento_fecha"></label>
+											</div>
+									    </div>
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+									    </div>
+									    <div class="mdl-cell mdl-cell--12-col">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<textarea class="mdl-textfield__input" type="text" pattern="-?[A-Za-z0-9áéíóúÁÉÍÓÚÑñ ]*(\.[0-9]+)?" rows="3" id="movimiento_descripcion" name="movimiento_descripcion" required></textarea>
+												<label class="mdl-textfield__label" for="movimiento_descripcion">Descripción del Movimiento</label>
+												<span class="mdl-textfield__error">Descripción requerida</span>
+											</div>
+									    </div>
+									</div>
+									<p class="text-center">
+										<button class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored bg-primary" id="btn-addMovimiento" type="submit">
+											<i class="zmdi zmdi-plus"></i>
+										</button>
+										<div class="mdl-tooltip" for="btn-addMovimiento">Agregar Movimiento</div>
+									</p>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="mdl-tabs__panel" id="tabTechnicians">
+				<div class="mdl-grid">
+					<div class="mdl-cell mdl-cell--12-col">
+						<div class="full-width panel mdl-shadow--2dp">
+							<div class="full-width panel-tittle bg-success text-center tittles">
+								Técnicos con Movimientos Realizados
+							</div>
+							<div class="full-width panel-content">
+								<div id="listado-tecnicos">
+									<?php include '../database/models/listado_tecnicos_movimientos.php'; ?>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="mdl-tabs__panel" id="tabSupervised">
+				<div class="mdl-grid">
+					<div class="mdl-cell mdl-cell--12-col">
+						<div class="full-width panel mdl-shadow--2dp">
+							<div class="full-width panel-tittle bg-primary text-center tittles">
+								Supervisores con Movimientos
+							</div>
+							<div class="full-width panel-content">
+								<div id="listado-supervisores">
+									<?php include '../database/models/listado_supervisores_movimientos.php'; ?>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script>
+	$(document).ready(function() {
+		$('#form-new-movimiento').on('submit', function(e) {
+			e.preventDefault();
+			
+			if (!$('#movimiento_fecha').val()) {
+				// Ajustar para la zona horaria -4:00
+				let now = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Caracas"}));
+				let year = now.getFullYear();
+				let month = String(now.getMonth() + 1).padStart(2, '0');
+				let day = String(now.getDate()).padStart(2, '0');
+				let hours = String(now.getHours()).padStart(2, '0');
+				let minutes = String(now.getMinutes()).padStart(2, '0');
+				let formattedDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+				$('#movimiento_fecha').val(formattedDateTime);
+			}
+			
+			var formData = new FormData(this);
+			
+			$.ajax({
+				url: '../php/controllers/registro_movimiento.php',
+				type: 'POST',
+				data: formData,
+				processData: false,
+				contentType: false,
+				success: function(response) {
+					var res = JSON.parse(response);
+					if (res.success) {
+						swal({
+							title: "Éxito",
+							text: res.message,
+							type: "success",
+							confirmButtonText: "Aceptar"
+						}).then(function() {
+							location.reload();
+						});
+					} else {
+						swal({
+							title: "Error",
+							text: res.message,
+							type: "error",
+							confirmButtonText: "Aceptar"
+						});
+					}
+				},
+				error: function() {
+					swal({
+						title: "Error",
+						text: "Error en la comunicación con el servidor",
+						type: "error",
+						confirmButtonText: "Aceptar"
+					});
+				}
+			});
+		});
+
+		// Función para ver movimientos de un técnico
+		window.verMovimientosTecnico = function(encargado_ci) {
+			window.location.href = '../php/dashboard.php?view=tecnicos/movimientos_tecnico&encargado_ci=' + encargado_ci;
+		};
+
+		// Función para ver movimientos de un supervisor
+		window.verMovimientosSupervisor = function(supervisor_ci) {
+			window.location.href = '../php/dashboard.php?view=supervisor/movimientos_supervisor&supervisor_ci=' + supervisor_ci;
+		};
+	});
+	</script>
+
+	<!-- Mostrar alertas de sesión -->
+	<?php mostrarAlerta(); ?>
+<dialog id="bien-modal">
+    <div id="modal-content"></div>
+    <button onclick="document.getElementById('bien-modal').close()">Cerrar</button>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Usuarios Comunes</title>
+	<link rel="stylesheet" href="../css/normalize.css">
+	<link rel="stylesheet" href="../css/sweetalert2.css">
+	<link rel="stylesheet" href="../css/material.min.css">
+	<link rel="stylesheet" href="../css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" href="../css/jquery.mCustomScrollbar.css">
+	<link rel="stylesheet" href="../css/main.css">
+	<script src="../jquery/1.11.2/jquery.min.js"></script>
+	<script>window.jQuery || document.write('<script src="../js/jquery-1.11.2.min.js"><\/script>')</script>
+	<script src="../js/material.min.js" ></script>
+	<script src="../js/sweetalert2.min.js" ></script>
+	<script src="../js/jquery.mCustomScrollbar.concat.min.js" ></script>
+	<script src="../js/main.js" ></script>
+	<script src="../js/validaciones.js"></script>
+	<?php include '../database/conexion.php'; ?>
+	<?php include '../database/models/consulta_usuarios_comunes.php'; ?>
+	<?php require_once 'functions.php';?>
+</head>
+<body>
+	<!-- navLateral -->
+	<section class="full-width navLateral">
+		<div class="full-width navLateral-bg btn-menu"></div>
+		<div class="full-width navLateral-body">
+			<div class="full-width navLateral-body-logo text-center tittles">
+				<i class="zmdi zmdi-close btn-menu"></i> SIGEBINAC 
+			</div>
+			<figure class="full-width navLateral-body-tittle-menu">
+				<div>
+					<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+				</div>
+				<figcaption>
+					<span>
+						<?php echo htmlspecialchars($usuario_nombre) . ' ' . htmlspecialchars($usuario_apellido); ?><br>
+						<small><?php echo htmlspecialchars($rol_nombre); ?></small>
+					</span>
+				</figcaption>
+			</figure>
+			<nav class="full-width">
+				<ul class="full-width list-unstyle menu-principal">
+					<li class="full-width">
+						<a href="../php/dashboard.php?view=comunes/home" class="full-width">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-view-dashboard"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								INICIO
+							</div>
+						</a>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-case"></i>
+							</div>
+							<div class="navLateral-body-cr">								
+								SUPERVISORES							
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+							<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width">
+								<div class="navLateral-body-cl">
+									<i class="zmdi zmdi-washing-machine"></i>
+								</div>
+								<div class="navLateral-body-cr">
+									INGRESO DE BIENES
+								</div>
+							</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+								<div class="navLateral-body-cr">
+									INVENTARIO DE BIENES
+								</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/categorias" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-label"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										CATEGORIA DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/tipos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										TIPOS DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/marcas_modelos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MARCAS Y MODELOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/reporte_inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										REPORTES DE INVENTARIO
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS COMUNES
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-settings"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								TÉCNICOS
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-truck"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/lista_movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-face"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								ADMINISTRADORES
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/usuarios" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-pin"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										UBICACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/lista_asignaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										DESINCORPORACIONES
+									</div>
+								</a>
+							</li>
+
+								<li class="full-width">
+									<a href="../php/dashboard.php?view=admin/lista_desincorporaciones" class="full-width">
+										<div class="navLateral-body-cl">
+											<i class="zmdi zmdi-store"></i>
+										</div>
+										<div class="navLateral-body-cr">
+											LISTADO DESINCORPORACIONES
+										</div>
+									</a>
+								</li>
+
+							</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+	<!-- pageContent -->
+	<section class="full-width pageContent">
+		<!-- navBar -->
+		<div class="full-width navBar">
+			<div class="full-width navBar-options">
+				<i class="zmdi zmdi-swap btn-menu" id="btn-menu"></i>
+				<div class="mdl-tooltip" for="btn-menu">Ocultar / Mostrar Menu</div>
+				<nav class="navBar-options-list">
+					<ul class="list-unstyle">
+						<li class="btn-exit" id="btn-exit">
+							<i class="zmdi zmdi-power"></i>
+							<div class="mdl-tooltip" for="btn-exit">Cerrar Sesion</div>
+						</li>
+						<li class="text-condensedLight noLink" ><small><?php echo htmlspecialchars($usuario_user); ?></small></li>
+						<li class="noLink">
+							<figure>
+								<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+							</figure>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<section class="full-width header-well">
+			<div class="full-width header-well-icon">
+				<i class="zmdi zmdi-account"></i>
+			</div>
+			<div class="full-width header-well-text">
+				<p class="text-condensedLight">
+					Gestión de usuarios comunes del sistema. Puedes registrar nuevos usuarios comunes o ver la lista de usuarios existentes con filtros por CI, departamento y piso.
+				</p>
+			</div>
+		</section>
+		<div class="mdl-tabs mdl-js-tabs mdl-js-ripple-effect">
+			<div class="mdl-tabs__tab-bar">
+				<a href="#NuevoUsuarioComun" class="mdl-tabs__tab is-active">INGRESO</a>
+				<a href="#ListaUsuariosComunes" class="mdl-tabs__tab">LISTADO</a>
+			</div>
+			<div class="mdl-tabs__panel is-active" id="NuevoUsuarioComun">
+				<div class="mdl-grid">
+					<div class="mdl-cell mdl-cell--12-col">
+						<div class="full-width panel mdl-shadow--2dp">
+							<div class="full-width panel-tittle bg-primary text-center tittles">
+								NUEVO REGISTRO DE USUARIO COMÚN
+							</div>
+							<div class="full-width panel-content">
+								<form action="../php/controllers/registro_usuario_comun.php" method="POST">
+									<input type="hidden" name="action" value="crear_usuario_comun">
+
+									<div class="mdl-grid">
+										<div class="mdl-cell mdl-cell--12-col">
+									        <legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; DATOS DEL USUARIO</legend><br>
+									    </div>
+
+										<div class="mdl-cell mdl-cell--6-col">
+											<div style="padding-bottom: 20px;">
+												<label class="mdl-typography--caption" for="usuario_ci_nac">Nacionalidad</label>
+												<select class="mdl-selectfield__select full-width" id="usuario_ci_nac" name="usuario_ci_nac" required>
+													<option value="" disabled selected>Seleccione Nacionalidad</option>
+													<option value="V">Venezolano</option>
+													<option value="E">Extranjero</option>
+												</select>
+											</div>
+										</div>
+										<div class="mdl-cell mdl-cell--6-col">
+										    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+										        <input class="mdl-textfield__input" type="text" name="usuario_ci" id="usuario_ci" required>
+										        <label class="mdl-textfield__label" for="usuario_ci">Cedula</label>
+										    </div>
+											<span id="ci-error" style="color:red;display:none;">Solo números (sin puntos ni guiones).</span>
+											<span id="ci-validation-message" style="display:none;"></span>
+										</div>
+										<script>
+											function validarCIEnTiempoReal() {
+											    const ciInput = document.getElementById('usuario_ci');
+											    const nacSelect = document.getElementById('usuario_ci_nac');
+											    let original = ciInput.value;
+											    let cleaned = original.replace(/[^0-9]/g, '');
+											    if (original !== cleaned) {
+											        document.getElementById('ci-error').style.display = 'inline';
+											    } else {
+											        document.getElementById('ci-error').style.display = 'none';
+											    }
+											    ciInput.value = cleaned;
+
+											    // Validación en tiempo real usando la función existente
+											    const nacionalidad = nacSelect.value;
+											    if (cleaned.length >= 7 && nacionalidad) {
+											        const validacion = validarCedula(cleaned, nacionalidad);
+											        const messageSpan = document.getElementById('ci-validation-message');
+											        if (validacion.valido) {
+											            messageSpan.style.color = 'green';
+											            messageSpan.textContent = validacion.mensaje;
+											        } else {
+											            messageSpan.style.color = 'red';
+											            messageSpan.textContent = validacion.mensaje;
+											        }
+											        messageSpan.style.display = 'block';
+											    } else {
+											        document.getElementById('ci-validation-message').style.display = 'none';
+											    }
+											}
+
+											document.getElementById('usuario_ci').addEventListener('input', validarCIEnTiempoReal);
+											document.getElementById('usuario_ci_nac').addEventListener('change', validarCIEnTiempoReal);
+										</script>
+										<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" pattern="^[A-Za-zÑñ ]+$" name="usuario_nombre" id="usuario_nombre" required>
+												<label class="mdl-textfield__label" for="usuario_nombre">Nombre</label>
+												<span class="mdl-textfield__error">Nombre Invalido</span>
+											</div>
+									    </div>
+
+									    <div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" pattern="^[A-Za-zÑñ ]+$" name="usuario_apellido" id="usuario_apellido" required>
+												<label class="mdl-textfield__label" for="usuario_apellido">Apellido</label>
+												<span class="mdl-textfield__error">Apellido invalido</span>
+											</div>
+									    </div>
+
+										<div class="mdl-cell mdl-cell--6-col">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" pattern="^[A-Za-záéíóúÁÉÍÓÚñÑ() ]+$" name="usuario_cargo" required>
+												<label class="mdl-textfield__label" for="usuario_cargo">Cargo</label>
+												<span class="mdl-textfield__error">Cargo invalido</span>
+											</div>
+										</div>
+
+<script>
+document.getElementById('usuario_nombre').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^A-Za-zÑñ]+/g, '');
+});
+document.getElementById('usuario_apellido').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^A-Za-zÑñ]+/g, '');
+});
+document.querySelector('input[name="usuario_cargo"]').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^A-Za-záéíóúÁÉÍÓÚñÑ() ]+/g, '');
+});
+</script>
+
+
+										<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+											<div style="padding-bottom: 20px;">
+												<label class="mdl-typography--caption" for="Ubicacion_user">Departamento</label>
+												<select class="mdl-selectfield__select full-width" id="Ubicacion_user" name="ubicacion_id" required>
+													<option value="" disabled selected>Seleccione un Departamento</option>
+													<?php include '../database/models/departamentos.php'; ?>
+												</select>
+    									    </div>
+										</div>
+									</div>
+
+										<p class="text-center">
+											<button class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored bg-primary" id="btn-addUser">
+												<i class="zmdi zmdi-plus"></i>
+											</button>
+											<div class="mdl-tooltip" for="btn-addUser">Añadir Usuario Común</div>
+										</p>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="mdl-tabs__panel" id="ListaUsuariosComunes">
+				    <div class="mdl-grid">
+				        <div class="mdl-cell mdl-cell--12-col">
+				            <div class="full-width panel mdl-shadow--2dp">
+				                <div class="full-width panel-tittle bg-success text-center tittles">
+				                    Lista de Usuarios Comunes
+				                </div>
+				                <div class="full-width panel-content">
+
+				                    <div class="mdl-grid">
+				                        <div class="mdl-cell mdl-cell--3-col">
+				                            <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+				                                <input class="mdl-textfield__input" type="text" id="filtroCI" placeholder="Buscar por CI">
+				                                <label class="mdl-textfield__label" for="filtroCI">Buscar por CI</label>
+				                            </div>
+				                        </div>
+										<div class="mdl-cell mdl-cell--3-col">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<select class="mdl-textfield__input" id="filtroPiso">
+													<option value="">Todos los Pisos</option>
+													<?php
+														// Obtener pisos únicos para el filtro
+														$result_pisos = $conexion->query("SELECT DISTINCT ubicacion_piso FROM ubicacion ORDER BY ubicacion_piso");
+														if ($result_pisos) {
+															while ($row = $result_pisos->fetch_assoc()) {
+																echo '<option value="' . htmlspecialchars($row['ubicacion_piso']) . '">' . htmlspecialchars($row['ubicacion_piso']) . '</option>';
+															}
+														}
+													?>
+												</select>
+												<label class="mdl-textfield__label" for="filtroPiso"></label>
+											</div>
+										</div>
+				                        <div class="mdl-cell mdl-cell--3-col">
+				                            <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+				                                <select class="mdl-textfield__input" id="filtroUbicacion">
+				                                    <option value="">Todas las Ubicaciones</option>
+				                                    <?php
+				                                        // Obtener ubicaciones únicas para el filtro
+				                                        $result_ubicaciones = $conexion->query("SELECT DISTINCT ubicacion_nombre, ubicacion_piso FROM ubicacion ORDER BY ubicacion_nombre");
+				                                        if ($result_ubicaciones) {
+				                                            while ($row = $result_ubicaciones->fetch_assoc()) {
+				                                                echo '<option value="' . htmlspecialchars($row['ubicacion_nombre']) . '" data-piso="' . htmlspecialchars($row['ubicacion_piso']) . '">' . htmlspecialchars($row['ubicacion_nombre']) . '</option>';
+				                                            }
+				                                        }
+				                                    ?>
+				                                </select>
+				                                <label class="mdl-textfield__label" for="filtroUbicacion"></label>
+				                            </div>
+				                        </div>
+				                        <div class="mdl-cell mdl-cell--1-col text-center">
+				                            <button class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-js-ripple-effect" id="btnAplicarFiltros">
+				                                <i class="zmdi zmdi-search"></i> Aplicar
+				                            </button>
+				                        </div>
+				                        <div class="mdl-cell mdl-cell--2-col text-center">
+				                            <a href="dashboard.php?view=supervisor/usuarios_comunes" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-js-ripple-effect" style="background-color: #f44336;">
+				                                <i class="zmdi zmdi-close"></i> Limpiar Filtros
+				                            </a>
+				                        </div>
+				                    </div>
+				                    <div class="mdl-list" id="lista-usuarios">
+				                        <?php
+				                            // Incluimos el archivo que realiza la consulta de todos los usuarios comunes
+
+				                            if (isset($error_consulta)) {
+				                                echo "<p>Error: " . htmlspecialchars($error_consulta) . "</p>";
+				                            } elseif (empty($usuarios_comunes)) {
+				                                echo "<p>No se encontraron usuarios comunes registrados.</p>";
+				                            } else {
+				                                $contador = 1;
+				                                foreach ($usuarios_comunes as $usuario) {
+				                        ?>
+				                                    <div class="mdl-list__item mdl-list__item--two-line"
+				                                         data-ubicacion="<?php echo htmlspecialchars($usuario['ubicacion_nombre']); ?>"
+				                                         data-piso="<?php echo htmlspecialchars($usuario['ubicacion_piso']); ?>">
+													<span class="mdl-list__item-primary-content">
+														<i class="zmdi zmdi-account mdl-list__item-avatar"></i>
+														<span><?php echo $contador . ". " . htmlspecialchars($usuario['usuario_nombre']) . " " . htmlspecialchars($usuario['usuario_apellido']); ?></span>
+														<span class="mdl-list__item-sub-title">
+															CI: <?php echo htmlspecialchars($usuario['usuario_ci']); ?> | Ubicación: <?php echo htmlspecialchars($usuario['ubicacion_nombre']); ?> | Piso: <?php echo htmlspecialchars($usuario['ubicacion_piso']); ?> | Cargo: <?php echo htmlspecialchars($usuario['usuario_cargo']); ?>
+														</span>
+													</span>
+													<a class="mdl-list__item-secondary-action" href="../php/dashboard.php?view=supervisor/usuarios_comunes_editar&id=<?php echo $usuario['usuario_id']; ?>"><i class="zmdi zmdi-edit"></i></a>
+				                                    </div>
+				                                    <li class="full-width divider-menu-h"></li>
+				                        <?php
+				                                    $contador++;
+				                                }
+				                            }
+				                        ?>
+				                    </div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+				<?php mostrarAlerta(); ?>
+			</section>
+			<script>
+				document.addEventListener('DOMContentLoaded', function() {
+					const btnAplicarFiltros = document.getElementById('btnAplicarFiltros');
+					const filtroCI = document.getElementById('filtroCI');
+					const filtroUbicacion = document.getElementById('filtroUbicacion');
+					const filtroPiso = document.getElementById('filtroPiso');
+
+					// Función para filtrar ubicaciones por piso
+					function filtrarUbicacionesPorPiso() {
+						const pisoSeleccionado = filtroPiso.value;
+						const opcionesUbicacion = filtroUbicacion.querySelectorAll('option');
+
+						// Resetear selección de ubicación
+						filtroUbicacion.value = '';
+
+						opcionesUbicacion.forEach(option => {
+							if (option.value === '') {
+								// Siempre mostrar "Todas las Ubicaciones"
+								option.style.display = 'block';
+							} else {
+								const pisoOpcion = option.getAttribute('data-piso');
+								if (pisoSeleccionado === '' || pisoOpcion === pisoSeleccionado) {
+									option.style.display = 'block';
+								} else {
+									option.style.display = 'none';
+								}
+							}
+						});
+					}
+
+					// Event listener para cambio en filtroPiso
+					filtroPiso.addEventListener('change', filtrarUbicacionesPorPiso);
+
+					// Inicializar filtro al cargar la página
+					filtrarUbicacionesPorPiso();
+
+					btnAplicarFiltros.addEventListener('click', function() {
+						const ci = filtroCI.value.trim();
+						const ubicacion = filtroUbicacion.value;
+						const piso = filtroPiso.value;
+
+						let url = 'dashboard.php?view=supervisor/usuarios_comunes';
+						const params = [];
+
+						if (ci) {
+							params.push('ci=' + encodeURIComponent(ci));
+						}
+						if (ubicacion) {
+							params.push('ubicacion=' + encodeURIComponent(ubicacion));
+						}
+						if (piso) {
+							params.push('piso=' + encodeURIComponent(piso));
+						}
+
+						if (params.length > 0) {
+							url += '&' + params.join('&');
+						}
+
+						window.location.href = url;
+					});
+				});
+			</script>
+</body>
+</html>

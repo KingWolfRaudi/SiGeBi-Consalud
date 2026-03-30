@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bienes Nacionales</title>
+	<link rel="stylesheet" href="../css/normalize.css">
+	<link rel="stylesheet" href="../css/sweetalert2.css">
+	<link rel="stylesheet" href="../css/material.min.css">
+	<link rel="stylesheet" href="../css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" href="../css/jquery.mCustomScrollbar.css">
+	<link rel="stylesheet" href="../css/main.css">
+	<script src="../jquery/1.11.2/jquery.min.js"></script>
+	<script>window.jQuery || document.write('<script src="../js/jquery-1.11.2.min.js"><\/script>')</script>
+	<script src="../js/material.min.js" ></script>
+	<script src="../js/sweetalert2.min.js" ></script>
+	<script src="../js/jquery.mCustomScrollbar.concat.min.js" ></script>
+	<script src="../js/main.js" ></script>
+	<?php include '../database/conexion.php'; ?>
+	<?php require_once 'functions.php';?>
+
+</head> 
+<body>
+	<!-- navLateral -->
+	<section class="full-width navLateral">
+		<div class="full-width navLateral-bg btn-menu"></div>
+		<div class="full-width navLateral-body">
+			<div class="full-width navLateral-body-logo text-center tittles">
+				<i class="zmdi zmdi-close btn-menu"></i> SIGEBINAC 
+			</div>
+			<figure class="full-width navLateral-body-tittle-menu">
+				<div>
+					<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+				</div>
+				<figcaption>
+					<span>
+						<?php echo htmlspecialchars($usuario_nombre) . ' ' . htmlspecialchars($usuario_apellido); ?><br>
+						<small><?php echo htmlspecialchars($rol_nombre); ?></small>
+					</span>
+				</figcaption>
+			</figure>
+			<nav class="full-width">
+				<ul class="full-width list-unstyle menu-principal">
+					<li class="full-width">
+						<a href="../php/dashboard.php?view=comunes/home" class="full-width">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-view-dashboard"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								INICIO
+							</div>
+						</a>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-case"></i>
+							</div>
+							<div class="navLateral-body-cr">								
+								SUPERVISORES							
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+							<a href="../php/dashboard.php?view=supervisor/bienes" class="full-width">
+								<div class="navLateral-body-cl">
+									<i class="zmdi zmdi-washing-machine"></i>
+								</div>
+								<div class="navLateral-body-cr">
+									INGRESO DE BIENES
+								</div>
+							</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+								<div class="navLateral-body-cr">
+									INVENTARIO DE BIENES
+								</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/categorias" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-label"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										CATEGORIA DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/tipos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										TIPOS DE BIEN
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/marcas_modelos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MARCAS Y MODELOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/asignacion_bien" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/reporte_inventario" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-tag"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										REPORTES DE INVENTARIO
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=supervisor/usuarios_comunes" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS COMUNES
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-settings"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								TÉCNICOS
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-truck"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=tecnicos/lista_movimientos" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO MOVIMIENTOS
+									</div>
+								</a>
+							</li>
+						</ul>
+					</li>
+					<li class="full-width divider-menu-h"></li>
+					<li class="full-width">
+						<a href="#!" class="full-width btn-subMenu">
+							<div class="navLateral-body-cl">
+								<i class="zmdi zmdi-face"></i>
+							</div>
+							<div class="navLateral-body-cr">
+								ADMINISTRADORES
+							</div>
+							<span class="zmdi zmdi-chevron-left"></span>
+						</a>
+						<ul class="full-width menu-principal sub-menu-options">
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/usuarios" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-account"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										USUARIOS
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/ubicaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-pin"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										UBICACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/lista_asignaciones" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-store"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										LISTADO ASIGNACIONES
+									</div>
+								</a>
+							</li>
+							<li class="full-width">
+								<a href="../php/dashboard.php?view=admin/desincorporacion" class="full-width">
+									<div class="navLateral-body-cl">
+										<i class="zmdi zmdi-widgets"></i>
+									</div>
+									<div class="navLateral-body-cr">
+										DESINCORPORACIONES
+									</div>
+								</a>
+							</li>
+
+								<li class="full-width">
+									<a href="../php/dashboard.php?view=admin/lista_desincorporaciones" class="full-width">
+										<div class="navLateral-body-cl">
+											<i class="zmdi zmdi-store"></i>
+										</div>
+										<div class="navLateral-body-cr">
+											LISTADO DESINCORPORACIONES
+										</div>
+									</a>
+								</li>
+
+							</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+	<!-- pageContent -->
+	<section class="full-width pageContent">
+		<!-- navBar -->
+		<div class="full-width navBar">
+			<div class="full-width navBar-options">
+				<i class="zmdi zmdi-swap btn-menu" id="btn-menu"></i>	
+				<div class="mdl-tooltip" for="btn-menu">Ocultar / Mostrar Menu</div>
+				<nav class="navBar-options-list">
+					<ul class="list-unstyle">
+						<li class="btn-exit" id="btn-exit">
+							<i class="zmdi zmdi-power"></i>
+							<div class="mdl-tooltip" for="btn-exit">Cerrar Sesion</div>
+						</li>
+						<li class="text-condensedLight noLink" ><small><?php echo htmlspecialchars($usuario_user); ?></small></li>
+						<li class="noLink">
+							<figure>
+								<img src="../assets/img/avatar-male.png" alt="Avatar" class="img-responsive">
+							</figure>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+		<section class="full-width header-well">
+			<div class="full-width header-well-icon">
+				<i class="zmdi zmdi-washing-machine"></i>
+			</div>
+
+			<div class="full-width header-well-text">
+				<p class="text-condensedLight">
+					Interfaz Grafica de Ingreso de Bienes Nacionales.
+				</p>
+			</div>
+		</section>
+		<div class="mdl-grid">
+			<div class="mdl-cell mdl-cell--12-col">
+			    <div class="mdl-tabs mdl-js-tabs mdl-js-ripple-effect full-width">
+				
+	            <div class="mdl-tabs__tab-bar">
+	                <a href="#IngresoBienes" class="mdl-tabs__tab <?php echo (!isset($_GET['tab']) || $_GET['tab'] !== 'listado') ? 'is-active' : ''; ?>">Nuevo Registro</a>
+	                <a href="#ListadoBienes" class="mdl-tabs__tab <?php echo (isset($_GET['tab']) && $_GET['tab'] === 'listado') ? 'is-active' : ''; ?>">Listado</a>
+	            </div>
+				<div class="mdl-tabs__panel <?php echo (!isset($_GET['tab']) || $_GET['tab'] !== 'listado') ? 'is-active' : ''; ?>" id="IngresoBienes">
+					<div class="mdl-grid">
+						<div class="mdl-cell mdl-cell--12-col">
+							<div class="full-width panel mdl-shadow--2dp">
+								<div class="full-width panel-tittle bg-primary text-center tittles">
+									Ingreso de Bien Nacional
+								</div>
+								<div class="full-width panel-content">
+									<form action="../php/controllers/registro_bien.php" method="POST" id="form-new-bien" enctype="multipart/form-data">
+										<input type="hidden" name="action" value="insertar_bien">
+
+
+										<div class="mdl-grid">
+											<div class="mdl-cell mdl-cell--12-col">
+												<legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; TIPO DE BIEN</legend><br> 
+											</div>
+
+											<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield">
+													<select class="mdl-textfield__input" name="categoria_id" id="categoria_id" required>
+														<option value="" disabled="" selected="">Seleccionar Categoría</option>
+														<?php include '../database/models/categoria_options.php'; ?>
+													</select>
+												</div>
+											</div>
+											<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield">
+													<select class="mdl-textfield__input" name="tipo_id" id="tipo_id" required>
+														<option value="" disabled="" selected="">Seleccionar Tipo</option>
+														<?php include '../database/models/tipo_options.php'; ?>
+													</select>
+												</div>
+											</div>
+
+											<div class="mdl-cell mdl-cell--12-col">
+												<legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; INFORMACIÓN DEL PRODUTO</legend><br>
+											</div>
+
+											<div class="mdl-cell mdl-cell--4-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+													<input class="mdl-textfield__input" type="text" pattern="[A-Za-z0-9\-\/]+" id="bien_serial" name="bien_serial" required>
+													<label class="mdl-textfield__label" for="bien_serial">Serial Bien</label>
+													<span class="mdl-textfield__error">Solo se permiten letras, números, guiones y barras</span>
+												</div>
+											</div>
+
+											<div class="mdl-cell mdl-cell--4-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+													<input class="mdl-textfield__input" type="text" pattern="[A-Za-z0-9áéíóúÁÉÍÓÚÑñ\- ]*(\.[0-9]+)?" name="bien_nombre" id="bien_nombre" required>
+													<label class="mdl-textfield__label" for="bien_nombre">Nombre</label>
+													<span class="mdl-textfield__error">Nombre/Caracteres invalidos</span>
+												</div>
+											</div>
+
+											<div class="mdl-cell mdl-cell--4-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+													<input class="mdl-textfield__input" type="text" name="bien_serie" id="bien_serie">
+													<label class="mdl-textfield__label" for="bien_serie">Numero de Bien</label>
+													<span class="mdl-textfield__error">Numero de Bien Invalido</span>
+												</div>
+											</div>
+
+											<div class="mdl-cell mdl-cell--12-col">
+										        <legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; CARACTERISTICAS DEL BIEN</legend><br>
+										    </div>
+
+											<div class="mdl-cell mdl-cell--12-col">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+												<input class="mdl-textfield__input" type="text" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ ]*" name="bien_descripcion" id="bien_descripcion">
+												<label class="mdl-textfield__label" for="bien_descripcion">Caracteristicas</label>
+												<span class="mdl-textfield__error">Solo se permiten letras y espacios</span>
+											</div>
+											</div>
+
+											<div class="mdl-cell mdl-cell--12-col">
+										        <legend class="text-condensedLight"><i class="zmdi zmdi-border-color"></i> &nbsp; MARCA Y MODELO</legend><br>
+										    </div>
+											<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield">
+													<select class="mdl-textfield__input" name="marca_id" id="marca_id" required>
+														<option value="" disabled="" selected="">Seleccionar Marca</option>
+														<?php include '../database/models/marca_options.php'; ?>
+													</select>
+												</div>
+											</div>
+											<div class="mdl-cell mdl-cell--6-col mdl-cell--8-col-tablet">
+												<div class="mdl-textfield mdl-js-textfield">
+													<select class="mdl-textfield__input" name="modelo_id" id="modelo_id" required>
+														<option value="" disabled="" selected="">Seleccionar Modelo</option>
+														<?php include '../database/models/modelo_options.php'; ?>
+													</select>
+												</div>
+											</div>
+
+											<input type="hidden" id="fecha_add" name="fecha_add">
+
+											<input type="hidden" name="ubicacion_id" value="0">
+										</div>
+										<p class="text-center">
+											<button class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored bg-primary" id="btn-addBien">
+												<i class="zmdi zmdi-plus"></i>
+											</button>
+											<div class="mdl-tooltip" for="btn-addBien">Añadir Bien</div>
+										</p>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="mdl-tabs__panel <?php echo (isset($_GET['tab']) && $_GET['tab'] === 'listado') ? 'is-active' : ''; ?>" id="ListadoBienes">
+				    <div class="mdl-grid">
+				        <div class="mdl-cell mdl-cell--12-col">
+				            <div class="full-width panel mdl-shadow--2dp">
+				                <div class="full-width panel-tittle text-center" style="background-color: #3e50b4; color: white;">
+				                    Listado de Bienes Nacionales
+				                </div>
+							
+				                <form action="dashboard.php" method="GET" class="full-width" style="padding: 15px;">
+				                    <input type="hidden" name="view" value="supervisor/bienes">
+								
+				                    <div class="mdl-grid">
+										
+				                        <div class="mdl-cell mdl-cell--3-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label full-width"><br>
+												<input class="mdl-textfield__input " type="text" id="busqueda" name="busqueda" value="<?php echo isset($_GET['busqueda']) ? htmlspecialchars($_GET['busqueda']) : ''; ?>">
+												<label class="mdl-textfield__label for="busqueda">Buscar por Serial o Nombre...</label>
+												<i class="zmdi"></i>
+				                            </div>
+				                        </div>
+										
+										
+										<div class="mdl-cell mdl-cell--1-col"></div>
+										<div class="mdl-cell mdl-cell--2-col mdl-cell--8-col-tablet">
+											<div class="mdl-textfield mdl-js-textfield">
+												<select class="mdl-textfield__input" name="categoria_id" id="filtroCategoria">
+													<option value="">Todas las Categorías</option>
+				                                    <?php include '../database/models/categoria_options.php'; ?>
+				                                </select>
+				                                <label class="mdl-textfield__label" for="filtroCategoria"></label>
+				                            </div>
+				                        </div>
+										<div class="mdl-cell mdl-cell--1-col"></div>
+										<div class="mdl-cell mdl-cell--2-col text-center">
+											 <button class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-js-ripple-effect" type="submit">
+												<i class="zmdi zmdi-search"></i> Aplicar Filtros
+											</button>
+										</div>
+										<div class="mdl-cell mdl-cell--2-col text-center">
+											<a href="dashboard.php?view=supervisor/bienes" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-js-ripple-effect" style="background-color: #f44336;">
+												<i class="zmdi zmdi-close"></i> Limpiar Filtros
+											</a>
+										</div>
+						
+				                    </div>
+								
+									<input type="hidden" name="tab" value="listado">
+				                </form>
+				                <div class="full-width panel-content">
+				                    <div class="mdl-grid">
+				                        <?php include '../database/models/listado_bienes.php'; ?>
+				                    </div>
+				                </div>
+				            </div>
+				        </div>
+				    </div>
+				</div>
+				<script>
+				    var categoriaSeleccionada = '<?php echo isset($_GET['categoria_id']) ? htmlspecialchars($_GET['categoria_id']) : ''; ?>';
+
+				    // Deshabilitar el select de tipo inicialmente
+				    document.getElementById('tipo_id').disabled = true;
+
+				    // Función para obtener la fecha y hora actual en zona horaria de Venezuela (America/Caracas)
+				    function getCurrentDateTimeCaracas() {
+				        const now = new Date();
+				        const caracasTime = new Date(now.toLocaleString("en-US", {timeZone: "America/Caracas"}));
+				        const year = caracasTime.getFullYear();
+				        const month = String(caracasTime.getMonth() + 1).padStart(2, '0');
+				        const day = String(caracasTime.getDate()).padStart(2, '0');
+				        const hours = String(caracasTime.getHours()).padStart(2, '0');
+				        const minutes = String(caracasTime.getMinutes()).padStart(2, '0');
+				        return `${year}-${month}-${day}T${hours}:${minutes}`;
+				    }
+
+				    // Establecer la fecha y hora actual al cargar la página
+				    document.getElementById('fecha_add').value = getCurrentDateTimeCaracas();
+
+				    // Event listener for bien_serie input to convert to uppercase and allow only A-Z, 0-9, -, /
+				    document.getElementById('bien_serie').addEventListener('input', function(e) {
+				        // Convertir a mayúsculas y eliminar todo excepto A-Z, 0-9, -, /
+				        this.value = this.value.toUpperCase().replace(/[^A-Z0-9\-\/]/g, '');
+				    });
+
+				    // Event listener for bien_serial input to convert to uppercase and allow only A-Z, 0-9, -, /
+				    document.getElementById('bien_serial').addEventListener('input', function(e) {
+				        // Convertir a mayúsculas y eliminar todo excepto A-Z, 0-9, -, /
+				        this.value = this.value.toUpperCase().replace(/[^A-Z0-9\-\/]/g, '');
+				    });
+
+				    // Event listener for bien_descripcion input to allow only letters and spaces
+				    document.getElementById('bien_descripcion').addEventListener('input', function(e) {
+				        // Allow only letters, accented letters, ñ, Ñ, and spaces
+				        this.value = this.value.replace(/[^A-Za-záéíóúÁÉÍÓÚñÑ ]/g, '');
+				    });
+
+				    // Event listener for bien_nombre input to enforce the pattern
+				    document.getElementById('bien_nombre').addEventListener('input', function(e) {
+				        // Allow letters, numbers, accented letters, ñ, Ñ, hyphens, spaces, and optional decimal
+				        this.value = this.value.replace(/[^A-Za-z0-9áéíóúÁÉÍÓÚÑñ\- \.]/g, '');
+				    });
+
+				    // Función para cargar tipos basados en la categoría seleccionada
+				    function cargarTipos(categoriaId) {
+				        var tipoSelect = document.getElementById('tipo_id');
+				        tipoSelect.innerHTML = '<option value="" disabled selected>Cargando...</option>';
+
+				        if (categoriaId) {
+				            fetch('../database/models/tipos_por_categoria.php?categoria_id=' + categoriaId)
+				                .then(response => response.text())
+				                .then(data => {
+				                    tipoSelect.innerHTML = '<option value="" disabled selected>Seleccionar Tipo</option>' + data;
+				                })
+				                .catch(error => {
+				                    console.error('Error al cargar tipos:', error);
+				                    tipoSelect.innerHTML = '<option value="" disabled selected>Error al cargar tipos</option>';
+				                });
+				        } else {
+				            tipoSelect.innerHTML = '<option value="" disabled selected>Seleccionar Tipo</option>';
+				        }
+				    }
+
+				    // Event listener para el cambio de categoría
+				    document.getElementById('categoria_id').addEventListener('change', function() {
+				        var categoriaId = this.value;
+				        if (categoriaId) {
+				            document.getElementById('tipo_id').disabled = false;
+				            cargarTipos(categoriaId);
+				        } else {
+				            document.getElementById('tipo_id').disabled = true;
+				            cargarTipos(categoriaId);
+				        }
+				    });
+
+				    // Cargar tipos iniciales si hay una categoría seleccionada
+				    if (categoriaSeleccionada) {
+				        document.getElementById('categoria_id').value = categoriaSeleccionada;
+				        document.getElementById('tipo_id').disabled = false;
+				        cargarTipos(categoriaSeleccionada);
+				    }
+
+				    // Función para cargar modelos basados en la marca seleccionada
+				    function cargarModelos(marcaId) {
+				        var modeloSelect = document.getElementById('modelo_id');
+				        modeloSelect.innerHTML = '<option value="" disabled selected>Cargando...</option>';
+
+				        if (marcaId) {
+				            var tipoId = document.getElementById('tipo_id').value;
+				            var url = '../database/models/modelos_por_marca.php?marca_id=' + marcaId;
+				            if (tipoId) {
+				                url += '&tipo_id=' + tipoId;
+				            }
+				            fetch(url)
+				                .then(response => response.text())
+				                .then(data => {
+				                    modeloSelect.innerHTML = '<option value="" disabled selected>Seleccionar Modelo</option>' + data;
+				                })
+				                .catch(error => {
+				                    console.error('Error al cargar modelos:', error);
+				                    modeloSelect.innerHTML = '<option value="" disabled selected>Error al cargar modelos</option>';
+				                });
+				        } else {
+				            modeloSelect.innerHTML = '<option value="" disabled selected>Seleccionar Modelo</option>';
+				        }
+				    }
+
+				    // Event listener para el cambio de marca
+				    document.getElementById('marca_id').addEventListener('change', function() {
+				        var marcaId = this.value;
+				        cargarModelos(marcaId);
+				    });
+
+				    // Función para cargar modelos basados en el tipo seleccionado
+				    function cargarModelosPorTipo(tipoId) {
+				        var modeloSelect = document.getElementById('modelo_id');
+				        modeloSelect.innerHTML = '<option value="" disabled selected>Cargando...</option>';
+
+				        if (tipoId) {
+				            fetch('../database/models/modelos_por_tipo.php?tipo_id=' + tipoId)
+				                .then(response => response.text())
+				                .then(data => {
+				                    modeloSelect.innerHTML = '<option value="" disabled selected>Seleccionar Modelo</option>' + data;
+				                })
+				                .catch(error => {
+				                    console.error('Error al cargar modelos:', error);
+				                    modeloSelect.innerHTML = '<option value="" disabled selected>Error al cargar modelos</option>';
+				                });
+				        } else {
+				            modeloSelect.innerHTML = '<option value="" disabled selected>Seleccionar Modelo</option><option value="0">N/P</option>';
+				        }
+				    }
+
+				    // Event listener para el cambio de tipo
+				    document.getElementById('tipo_id').addEventListener('change', function() {
+				        var tipoId = this.value;
+				        cargarModelosPorTipo(tipoId);
+				    });
+				</script>
+				<?php mostrarAlerta(); ?>
+			</div>
+		</div>
+    </div>
+	</section>
+</body>
+</html>
